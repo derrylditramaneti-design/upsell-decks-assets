@@ -22,9 +22,9 @@ footer p{font-size:19px;font-weight:600}
 .btn{display:block;margin:16px auto 0;max-width:330px;padding:16px;border-radius:999px;background:#f5f3ef;color:#0d0d0f;font-weight:700;text-decoration:none}
 .rm{margin-top:32px;font-size:12px;font-weight:400;color:#8b8880;line-height:1.5}
 .rm a{color:inherit}
-</style></head><body><main>
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 12px}.chips button{font:inherit;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid #55534e;background:none;color:#f5f3ef;cursor:pointer}.chips button.on{background:#f5f3ef;color:#0d0d0f}</style></head><body><main>
 <header><h1>Hei Tiki &amp; Sushi Bar</h1><p class="by">Sample by Yobo</p></header>
-<section><h2>Videos</h2><div class="row"><div class="card"><video src="videos-1.mp4" poster="videos-1.jpg" autoplay muted loop playsinline preload="metadata"></video></div></div></section>
+<section><h2>Video: pick a hook</h2><div class="chips"><button data-i="1" class=on>This initial owes you sushi</button><button data-i="2">Send this to J</button><button data-i="3">If they send you this</button><button data-i="4">Group chat can&#x27;t pick?</button></div><div class="row"><div class="card"><video src="videos-1.mp4" poster="videos-1.jpg" autoplay muted loop playsinline preload="metadata"></video></div></div></section>
 <section><h2>Posts</h2><div class="row"><div class="card post"><img src="posts-1.jpg" alt=""></div><div class="card post"><img src="posts-2.jpg" alt=""></div><div class="card post"><img src="posts-3.jpg" alt=""></div></div></section>
 <section><h2>Stories</h2><div class="row"><div class="card"><img src="stories-1.jpg" alt=""></div><div class="card"><img src="stories-2.jpg" alt=""></div></div></section>
 <footer>
@@ -43,4 +43,10 @@ document.querySelectorAll('video').forEach(function(v){
   new IntersectionObserver(function(e){ if(e[0].isIntersecting){v.play().catch(function(){})} else {v.pause();v.muted=true} },{threshold:.6}).observe(v);
 });
 </script>
-</body></html>
+<script>
+document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){
+  var v=document.querySelector('video'),n=b.dataset.i;
+  document.querySelectorAll('.chips button').forEach(function(o){o.classList.toggle('on',o===b)});
+  v.poster='videos-'+n+'.jpg'; v.src='videos-'+n+'.mp4'; v.muted=false; v.play();
+})});
+</script></body></html>
