@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Wa Sushi &amp; Izakaya</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d0d0f;color:#f5f3ef;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:28px 0 40px}
+header,h2,.soon,footer{padding-left:20px;padding-right:20px}
+h1{font-size:30px;line-height:1.15}
+.by{margin-top:6px;font-size:13px;color:#a5a29b}
+h2{font-size:20px;margin:32px 0 12px}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;padding:0 20px;scrollbar-width:none;align-items:flex-start}
+.card{flex:0 0 min(80vw,330px);aspect-ratio:9/16;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:#1a1a1e}
+.card.post{aspect-ratio:auto}
+.card video,.card img{display:block;width:100%;height:100%;object-fit:cover}
+.card.post img{height:auto}
+.soon{font-size:14px;color:#77746e}
+footer{margin-top:44px;text-align:center}
+footer p{font-size:19px;font-weight:600}
+.btn{display:block;margin:16px auto 0;max-width:330px;padding:16px;border-radius:999px;background:#f5f3ef;color:#0d0d0f;font-weight:700;text-decoration:none}
+.rm{margin-top:32px;font-size:12px;font-weight:400;color:#8b8880;line-height:1.5}
+.rm a{color:inherit}
+</style></head><body><main>
+<header><h1>Wa Sushi &amp; Izakaya</h1><p class="by">Sample by Yobo</p></header>
+<section><h2>Videos</h2><p class="soon">Coming soon</p></section>
+<section><h2>Posts</h2><p class="soon">Coming soon</p></section>
+<section><h2>Stories</h2><p class="soon">Coming soon</p></section>
+<footer>
+<p>9 photos + 3 Reels a month. $99.</p>
+<a class="btn" href="https://yobolabs.ai/done-with-you/dfy-12-us">Get started</a>
+<p class="rm">Want this sample removed? Email <a href="mailto:steven@hello.yobolabs.ai">steven@hello.yobolabs.ai</a></p>
+</footer></main>
+<script>
+document.querySelectorAll('video').forEach(function(v){
+  v.muted=true;
+  v.addEventListener('click',function(){
+    var on=v.muted;
+    document.querySelectorAll('video').forEach(function(o){o.muted=true});
+    v.muted=!on; v.play();
+  });
+  new IntersectionObserver(function(e){ if(e[0].isIntersecting){v.play().catch(function(){})} else {v.pause();v.muted=true} },{threshold:.6}).observe(v);
+});
+</script>
+</body></html>
